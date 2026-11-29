@@ -1,0 +1,194 @@
+RewriteEngine On
+
+# 00. إصلاح وتحويل الروابط المكررة والمشوهة (أي مسار يتضمن https:/ أو https:// متبوعاً بـ ironcool.net)
+RewriteCond %{REQUEST_URI} https?:?/*ironcool\.net/?(.*)$ [NC]
+RewriteRule ^ https://ironcool.net/%1 [R=301,L]
+
+# 0. إصلاح وتحويل الـ URLs المكسورة التي تبدأ بـ /https:// أو /http:// أو دمج الدومين مع السلاش الأول
+RewriteCond %{REQUEST_URI} ^/https?:?/*(?:ironcool\.net)?/?(.*)$ [NC]
+RewriteRule ^ https://ironcool.net/%1 [R=301,L]
+
+# 1. تحويل HTTP إلى HTTPS وإزالة www
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\.ironcool\.net [NC]
+RewriteRule ^ https://ironcool.net%{REQUEST_URI} [L,R=301]
+
+# 2. حذف index.html من الرابط
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L]
+
+# 3. إضافة / في نهاية المجلدات
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_URI} !\.[a-zA-Z0-9]{1,5}$
+RewriteCond %{REQUEST_URI} !/$
+RewriteRule ^(.*)$ /$1/ [R=301,L]
+
+# 4. منع عرض محتويات المجلد
+Options -Indexes
+
+# 5. حماية الملفات الحساسة
+<FilesMatch "\.(env|ini|log|conf|sql|bak)$">
+    Require all denied
+</FilesMatch>
+
+# 6. منع Hotlink للصور
+RewriteCond %{HTTP_REFERER} !^$
+RewriteCond %{HTTP_REFERER} !^https?://(www\.)?ironcool\.net [NC]
+RewriteCond %{HTTP_REFERER} !google\. [NC]
+RewriteCond %{HTTP_REFERER} !bing\. [NC]
+RewriteRule \.(jpg|jpeg|png|gif|webp)$ - [F]
+
+# 7. صفحة الخطأ
+ErrorDocument 404 /404.html
+
+# 8. الكاش المحسن لرفع تقييم PageSpeed Insights (1 سنة للملفات الثابتة مع immutable)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault "access plus 1 year"
+
+    ExpiresByType image/jpg "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/avif "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/x-icon "access plus 1 year"
+    ExpiresByType image/vnd.microsoft.icon "access plus 1 year"
+
+    ExpiresByType font/ttf "access plus 1 year"
+    ExpiresByType font/otf "access plus 1 year"
+    ExpiresByType font/woff "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType application/font-woff "access plus 1 year"
+    ExpiresByType application/font-woff2 "access plus 1 year"
+
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType text/javascript "access plus 1 year"
+    ExpiresByType application/x-javascript "access plus 1 year"
+    ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+
+# إعداد ترويسات التحكم الكاش (Cache-Control Headers)
+<IfModule mod_headers.c>
+    # ملفات CSS, JS (بما فيها مجلد المكتبات المحلية js/vendor/), الصور والخطوط الثابتة المحلية: كاش لمدة سنة مع immutable (31536000 ثانية)
+    <FilesMatch "\.(css|js|webp|avif|jpg|jpeg|png|gif|ico|svg|woff|woff2|ttf|otf|eot)$">
+        Header set Cache-Control "max-age=31536000, public, immutable"
+    </FilesMatch>
+
+    # منع كاش صفحات HTML تماماً لضمان التحديث الفوري
+    <FilesMatch "\.(html|htm)$">
+        Header set Cache-Control "max-age=0, no-cache, no-store, must-revalidate"
+        Header set Pragma "no-cache"
+        Header set Expires "0"
+        Header set X-Content-Type-Options "nosniff"
+    </FilesMatch>
+</IfModule>
+
+# 9. ضغط الملفات (DEFLATE)
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript text/javascript application/x-javascript application/json image/svg+xml application/vnd.ms-fontobject application/x-font-ttf font/opentype font/otf font/ttf
+</IfModule>
+# 301 Redirect for merged duplicate page
+Redirect 301 /articles-info/best-air-conditioner-installation-company-in-riyadh/ https://ironcool.net/services/air-conditioner-installation/
+Redirect 301 /articles-info/best-air-conditioner-installation-company-in-riyadh/index.html https://ironcool.net/services/air-conditioner-installation/
+
+# 301 Redirects for broken Search Console URLs and legacy paths
+Redirect 301 /services/copper-pipe-installation https://ironcool.net/services/copper-pipe/
+Redirect 301 /services/copper-pipe-installation/ https://ironcool.net/services/copper-pipe/
+Redirect 301 /articles-info/air-conditioning-services-riyadh https://ironcool.net/articles/
+Redirect 301 /articles-info/air-conditioning-services-riyadh/ https://ironcool.net/articles/
+Redirect 301 /articles-info/articles https://ironcool.net/articles/
+Redirect 301 /articles-info/articles/ https://ironcool.net/articles/
+Redirect 301 /default.php https://ironcool.net/
+Redirect 301 /pages/fire-systems https://ironcool.net/services/
+Redirect 301 /pages/split-acs https://ironcool.net/services/air-conditioner-maintenance/
+Redirect 301 /pages/split-acs/index.html https://ironcool.net/services/air-conditioner-maintenance/
+Redirect 301 /pages/offers https://ironcool.net/
+Redirect 301 /pages/offers/index.html https://ironcool.net/
+Redirect 301 /pages/cleaning_company/index.html https://ironcool.net/services/air-conditioner-cleaning/
+Redirect 301 /pages/maintenance https://ironcool.net/services/air-conditioner-maintenance/
+Redirect 301 /pages/central-acs https://ironcool.net/services/central-ac-maintenance/
+Redirect 301 /pages/central-acs/index.html https://ironcool.net/services/central-ac-maintenance/
+Redirect 301 /pages/bashir-mover https://ironcool.net/services/air-conditioner-installation/
+Redirect 301 /blog https://ironcool.net/articles/
+Redirect 301 /blog/index.html https://ironcool.net/articles/
+
+# Phase 2 merge: central-ac-maintenance-company-riyadh -> /services/central-ac-maintenance/
+RedirectMatch 301 ^/articles-info/central\-ac\-maintenance\-company\-riyadh(/.*)?$ https://ironcool.net/services/central-ac-maintenance/
+
+# Phase 2 merge: best-air-conditioner-maintenance-company -> /services/air-conditioner-maintenance/
+RedirectMatch 301 ^/articles-info/best\-air\-conditioner\-maintenance\-company(/.*)?$ https://ironcool.net/services/air-conditioner-maintenance/
+
+# Phase 2 merge: air-conditioning-maintenance-and-cleaning -> /services/air-conditioner-maintenance/
+RedirectMatch 301 ^/articles-info/air\-conditioning\-maintenance\-and\-cleaning(/.*)?$ https://ironcool.net/services/air-conditioner-maintenance/
+
+# Phase 2 merge: best-repair-and-maintenance-service -> /services/air-conditioner-maintenance/
+RedirectMatch 301 ^/articles-info/best\-repair\-and\-maintenance\-service(/.*)?$ https://ironcool.net/services/air-conditioner-maintenance/
+
+# Phase 2 merge: air-conditioner-maintenance-disassembly-and-installationair -> /services/air-conditioner-maintenance/
+RedirectMatch 301 ^/articles-info/air\-conditioner\-maintenance\-disassembly\-and\-installationair(/.*)?$ https://ironcool.net/services/air-conditioner-maintenance/
+
+# Phase 2 merge: best-ac-company -> /services/air-conditioner-maintenance/
+RedirectMatch 301 ^/articles-info/best\-ac\-company(/.*)?$ https://ironcool.net/services/air-conditioner-maintenance/
+
+# Phase 2 merge: air-conditioner-maintenance-technician -> /services/air-conditioner-maintenance/
+RedirectMatch 301 ^/articles-info/air\-conditioner\-maintenance\-technician(/.*)?$ https://ironcool.net/services/air-conditioner-maintenance/
+
+# Phase 2 merge: aircon-maintenance -> /services/air-conditioner-maintenance/
+RedirectMatch 301 ^/articles-info/aircon\-maintenance(/.*)?$ https://ironcool.net/services/air-conditioner-maintenance/
+
+# Phase 2 merge: best-air-conditioner-installation-company-riyadh -> /services/air-conditioner-installation/
+RedirectMatch 301 ^/articles-info/best\-air\-conditioner\-installation\-company\-riyadh(/.*)?$ https://ironcool.net/services/air-conditioner-installation/
+
+# Phase 2 merge: ac-maintenance-dismantling-installation-company -> /services/air-conditioner-installation/
+RedirectMatch 301 ^/articles-info/ac\-maintenance\-dismantling\-installation\-company(/.*)?$ https://ironcool.net/services/air-conditioner-installation/
+
+# Phase 2 merge: disassembly-and-installation-of-window-split-and-central-air-conditioners -> /services/air-conditioner-installation/
+RedirectMatch 301 ^/articles-info/disassembly\-and\-installation\-of\-window\-split\-and\-central\-air\-conditioners(/.*)?$ https://ironcool.net/services/air-conditioner-installation/
+
+# Phase 2 merge: air-conditioning-installation -> /services/air-conditioner-installation/
+RedirectMatch 301 ^/articles-info/air\-conditioning\-installation(/.*)?$ https://ironcool.net/services/air-conditioner-installation/
+
+# Phase 2 merge: air-conditioner-cleaning -> /services/air-conditioner-cleaning/
+RedirectMatch 301 ^/articles-info/air\-conditioner\-cleaning(/.*)?$ https://ironcool.net/services/air-conditioner-cleaning/
+
+# Phase 2 merge: best-cleaning-and-maintenance-company -> /services/air-conditioner-cleaning/
+RedirectMatch 301 ^/articles-info/best\-cleaning\-and\-maintenance\-company(/.*)?$ https://ironcool.net/services/air-conditioner-cleaning/
+
+# Phase 2 merge: 24-hour-ac-cleaning-and-maintenance -> /services/air-conditioner-cleaning/
+RedirectMatch 301 ^/articles-info/24\-hour\-ac\-cleaning\-and\-maintenance(/.*)?$ https://ironcool.net/services/air-conditioner-cleaning/
+
+# Phase 2 merge: cleaning-and-disinfecting-air-conditioners -> /services/air-conditioner-cleaning/
+RedirectMatch 301 ^/articles-info/cleaning\-and\-disinfecting\-air\-conditioners(/.*)?$ https://ironcool.net/services/air-conditioner-cleaning/
+
+# Phase 2 merge: freon-refill -> /services/ac-freon-refilling/
+RedirectMatch 301 ^/articles-info/freon\-refill(/.*)?$ https://ironcool.net/services/ac-freon-refilling/
+
+# Phase 2 merge: freon-charging-maintenance-and-cleaning -> /services/ac-freon-refilling/
+RedirectMatch 301 ^/articles-info/freon\-charging\-maintenance\-and\-cleaning(/.*)?$ https://ironcool.net/services/ac-freon-refilling/
+
+# Phase 2 merge: air-conditioner-cleaning-and-freon-refilling -> /services/ac-freon-refilling/
+RedirectMatch 301 ^/articles-info/air\-conditioner\-cleaning\-and\-freon\-refilling(/.*)?$ https://ironcool.net/services/ac-freon-refilling/
+
+# Phase 2 merge: air-conditioner-repair-company -> /services/fault-detection-and-repair/
+RedirectMatch 301 ^/articles-info/air\-conditioner\-repair\-company(/.*)?$ https://ironcool.net/services/fault-detection-and-repair/
+
+# Phase 2 merge: best-split-and-window-ac-repair -> /services/fault-detection-and-repair/
+RedirectMatch 301 ^/articles-info/best\-split\-and\-window\-ac\-repair(/.*)?$ https://ironcool.net/services/fault-detection-and-repair/
+
+# Phase 2 merge: cheapest-air-conditioner-maintenance-prices -> /articles-info/cheapest-air-conditioner-maintenance-company-in-riyadh/
+RedirectMatch 301 ^/articles-info/cheapest\-air\-conditioner\-maintenance\-prices(/.*)?$ https://ironcool.net/articles-info/cheapest-air-conditioner-maintenance-company-in-riyadh/
+
+# Phase 2 merge: best-split-ac-maintenance-prices-riyadh -> /articles-info/cheapest-air-conditioner-maintenance-company-in-riyadh/
+RedirectMatch 301 ^/articles-info/best\-split\-ac\-maintenance\-prices\-riyadh(/.*)?$ https://ironcool.net/articles-info/cheapest-air-conditioner-maintenance-company-in-riyadh/
+
+# Phase 2 merge: fastest-ac-water-leak-repair-maintenance-company -> /articles-info/fixing-air-conditioner-water-leak/
+RedirectMatch 301 ^/articles-info/fastest\-ac\-water\-leak\-repair\-maintenance\-company(/.*)?$ https://ironcool.net/articles-info/fixing-air-conditioner-water-leak/
+
+# Phase 2 merge: regular-air-conditioner-maintenance -> /articles-info/periodic-air-conditioner-maintenance/
+RedirectMatch 301 ^/articles-info/regular\-air\-conditioner\-maintenance(/.*)?$ https://ironcool.net/articles-info/periodic-air-conditioner-maintenance/
+
+# Phase 2 merge: air-conditioners-cleaning-for-shops -> /articles-info/best-office-and-commercial-ac-maintenance-company-riyadh/
+RedirectMatch 301 ^/articles-info/air\-conditioners\-cleaning\-for\-shops(/.*)?$ https://ironcool.net/articles-info/best-office-and-commercial-ac-maintenance-company-riyadh/

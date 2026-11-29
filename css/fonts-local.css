@@ -1,0 +1,439 @@
+/* Local Typography Fonts with font-display: optional to eliminate CLS */
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-weight: 400;
+  font-display: optional;
+  src: url('../fonts/tajawal-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-weight: 500;
+  font-display: optional;
+  src: url('../fonts/tajawal-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Tajawal';
+  font-style: normal;
+  font-weight: 700;
+  font-display: optional;
+  src: url('../fonts/tajawal-700.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Cairo';
+  font-style: normal;
+  font-weight: 700;
+  font-display: optional;
+  src: url('../fonts/cairo-700.woff2') format('woff2');
+}
+
+/* Mobile responsive optimization for Navbar Brand Title */
+@media (max-width: 639px) {
+  nav a.brand-title {
+    font-size: 0.875rem !important;
+    padding: 0.25rem 0.5rem !important;
+  }
+}
+
+
+/* Self-Hosted Font Awesome 6.5.0 & Bootstrap Icons 1.4.1 */
+/*!
+ * Font Awesome Free 6.5.0 by @fontawesome - https://fontawesome.com
+ * License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License)
+ * Copyright 2023 Fonticons, Inc.
+ */
+.fa {
+  font-family: var(--fa-style-family, "Font Awesome 6 Free");
+  font-weight: var(--fa-style, 900)
+}
+
+.fa,
+.fa-brands,
+.fa-classic,
+.fa-regular,
+.fa-sharp,
+.fa-solid,
+.fab,
+.far,
+.fas {
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  display: var(--fa-display, inline-block);
+  font-style: normal;
+  font-variant: normal;
+  line-height: 1;
+  text-rendering: auto
+}
+
+.fa-classic,
+.fa-regular,
+.fa-solid,
+.far,
+.fas {
+  font-family: "Font Awesome 6 Free"
+}
+
+.fa-brands,
+.fab {
+  font-family: "Font Awesome 6 Brands"
+}
+
+.fa-1x {
+  font-size: 1em
+}
+
+.fa-2x {
+  font-size: 2em
+}
+
+.fa-3x {
+  font-size: 3em
+}
+
+.fa-4x {
+  font-size: 4em
+}
+
+.fa-5x {
+  font-size: 5em
+}
+
+.fa-6x {
+  font-size: 6em
+}
+
+.fa-7x {
+  font-size: 7em
+}
+
+.fa-8x {
+  font-size: 8em
+}
+
+.fa-9x {
+  font-size: 9em
+}
+
+.fa-10x {
+  font-size: 10em
+}
+
+.fa-2xs {
+  font-size: .625em;
+  line-height: .1em;
+  vertical-align: .225em
+}
+
+.fa-xs {
+  font-size: .75em;
+  line-height: .08333em;
+  vertical-align: .125em
+}
+
+.fa-sm {
+  font-size: .875em;
+  line-height: .07143em;
+  vertical-align: .05357em
+}
+
+.fa-lg {
+  font-size: 1.25em;
+  line-height: .05em;
+  vertical-align: -.075em
+}
+
+.fa-xl {
+  font-size: 1.5em;
+  line-height: .04167em;
+  vertical-align: -.125em
+}
+
+.fa-2xl {
+  font-size: 2em;
+  line-height: .03125em;
+  vertical-align: -.1875em
+}
+
+
+/* Purged Font Awesome Icons */
+
+.fa-calendar-alt:before,
+.fa-calendar-days:before {
+  content: "\f073"
+}
+.fa-gas-pump:before {
+  content: "\f52f"
+}
+.fa-users:before {
+  content: "\f0c0"
+}
+.fa-plug:before {
+  content: "\f1e6"
+}
+.fa-thermometer-half:before {
+  content: "\f2c9"
+}
+.fa-user:before {
+  content: "\f007"
+}
+.fa-air-freshener:before,
+.fa-spray-can-sparkles:before {
+  content: "\f5d0"
+}
+.fa-star:before {
+  content: "\f005"
+}
+.fa-check-circle:before,
+.fa-circle-check:before {
+  content: "\f058"
+}
+.fa-user-tie:before {
+  content: "\f508"
+}
+.fa-box-open:before {
+  content: "\f49e"
+}
+.fa-shield-alt:before,
+.fa-shield-halved:before {
+  content: "\f3ed"
+}
+.fa-snowflake:before {
+  content: "\f2dc"
+}
+.fa-leaf:before {
+  content: "\f06c"
+}
+.fa-tools:before {
+  content: "\f7d9"
+}
+.fa-wrench:before {
+  content: "\f0ad"
+}
+.fa-phone-alt:before,
+.fa-phone-flip:before {
+  content: "\f879"
+}
+.fa-route:before {
+  content: "\f4d7"
+}
+.fa-tags:before {
+  content: "\f02c"
+}
+.fa-window-maximize:before {
+  content: "\f2d0"
+}
+.fa-phone:before {
+  content: "\f095"
+}
+.fa-arrow-left:before {
+  content: "\f060"
+}
+.fa-info-circle:before {
+  content: "\f05a"
+}
+.fa-clock:before {
+  content: "\f017"
+}
+.fa-home:before,
+.fa-house:before {
+  content: "\f015"
+}
+.fa-bolt:before,
+.fa-zap:before {
+  content: "\f0e7"
+}
+.fa-credit-card:before {
+  content: "\f09d"
+}
+.fa-map-marker-alt:before {
+  content: "\f3c5"
+}
+.fa-receipt:before {
+  content: "\f543"
+}
+.fa-arrow-up:before {
+  content: "\f062"
+}
+.fa-wind:before {
+  content: "\f72e"
+}
+.fa-ruler-combined:before {
+  content: "\f546"
+}
+.fa-cogs:before,
+.fa-gears:before {
+  content: "\f085"
+}
+.fa-building:before {
+  content: "\f1ad"
+}
+.fa-broom:before {
+  content: "\f51a"
+}
+.fa-fan:before {
+  content: "\f863"
+}
+.fa-check:before {
+  content: "\f00c"
+}
+.fa-exclamation-triangle:before,
+.fa-triangle-exclamation:before,
+.fa-warning:before {
+  content: "\f071"
+}
+.fa-exchange-alt:before,
+.fa-right-left:before {
+  content: "\f362"
+}
+.fa-exclamation:before {
+  content: "\21"
+}
+.fa-dollar-sign:before,
+.fa-dollar:before,
+.fa-usd:before {
+  content: "\24"
+}
+.fa-facebook-f:before {
+  content: "\f39e"
+}
+.fa-instagram:before {
+  content: "\f16d"
+}
+.fa-whatsapp:before {
+  content: "\f232"
+}
+.fa-twitter:before {
+  content: "\f099"
+}
+
+:host,
+:root {
+  --fa-font-regular: normal 400 1em/1 "Font Awesome 6 Free"
+}
+
+@font-face {
+  font-family: "Font Awesome 6 Free";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/fa-regular-400.woff2) format("woff2")
+}
+
+.fa-regular,
+.far {
+  font-weight: 400
+}
+
+:host,
+:root {
+  --fa-style-family-classic: "Font Awesome 6 Free";
+  --fa-font-solid: normal 900 1em/1 "Font Awesome 6 Free"
+}
+
+@font-face {
+  font-family: "Font Awesome 6 Free";
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url(../fonts/fa-solid-900.woff2) format("woff2")
+}
+
+.fa-solid,
+.fas {
+  font-weight: 900
+}
+
+@font-face {
+  font-family: "Font Awesome 5 Brands";
+  font-display: swap;
+  font-weight: 400;
+  src: url(../fonts/fa-brands-400.woff2) format("woff2")
+}
+
+@font-face {
+  font-family: "Font Awesome 5 Free";
+  font-display: swap;
+  font-weight: 900;
+  src: url(../fonts/fa-solid-900.woff2) format("woff2")
+}
+
+@font-face {
+  font-family: "Font Awesome 5 Free";
+  font-display: swap;
+  font-weight: 400;
+  src: url(../fonts/fa-regular-400.woff2) format("woff2")
+}
+
+@font-face {
+  font-family: "FontAwesome";
+  font-display: swap;
+  src: url(../fonts/fa-solid-900.woff2) format("woff2")
+}
+
+@font-face {
+  font-family: "FontAwesome";
+  font-display: swap;
+  src: url(../fonts/fa-brands-400.woff2) format("woff2")
+}
+
+@font-face {
+  font-family: "FontAwesome";
+  font-display: swap;
+  src: url(../fonts/fa-regular-400.woff2) format("woff2");
+  unicode-range: u+f003, u+f006, u+f014, u+f016-f017, u+f01a-f01b, u+f01d, u+f022, u+f03e, u+f044, u+f046, u+f05c-f05d, u+f06e, u+f070, u+f087-f088, u+f08a, u+f094, u+f096-f097, u+f09d, u+f0a0, u+f0a2, u+f0a4-f0a7, u+f0c5, u+f0c7, u+f0e5-f0e6, u+f0eb, u+f0f6-f0f8, u+f10c, u+f114-f115, u+f118-f11a, u+f11c-f11d, u+f133, u+f147, u+f14e, u+f150-f152, u+f185-f186, u+f18e, u+f190-f192, u+f196, u+f1c1-f1c9, u+f1d9, u+f1db, u+f1e3, u+f1ea, u+f1f7, u+f1f9, u+f20a, u+f247-f248, u+f24a, u+f24d, u+f255-f25b, u+f25d, u+f271-f274, u+f278, u+f27b, u+f28c, u+f28e, u+f29c, u+f2b5, u+f2b7, u+f2ba, u+f2bc, u+f2be, u+f2c0-f2c1, u+f2c3, u+f2d0, u+f2d2, u+f2d4, u+f2dc
+}
+
+@font-face {
+  font-family: "FontAwesome";
+  font-display: swap;
+  src: url(../fonts/fa-v4compatibility.woff2) format("woff2");
+  unicode-range: u+f041, u+f047, u+f065-f066, u+f07d-f07e, u+f080, u+f08b, u+f08e, u+f090, u+f09a, u+f0ac, u+f0ae, u+f0b2, u+f0d0, u+f0d6, u+f0e4, u+f0ec, u+f10a-f10b, u+f123, u+f13e, u+f148-f149, u+f14c, u+f156, u+f15e, u+f160-f161, u+f163, u+f175-f178, u+f195, u+f1f8, u+f219, u+f27a
+}
+
+@font-face {
+
+@font-face {
+  font-family: "bootstrap-icons";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/bootstrap-icons.woff2") format("woff2");
+}
+
+[class^="bi-"]::before,
+[class*=" bi-"]::before {
+  display: inline-block;
+  font-family: bootstrap-icons !important;
+  font-style: normal;
+  font-weight: normal !important;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  vertical-align: -.125em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.bi-alarm-fill::before {
+
+/* Purged Bootstrap Icons */
+
+.bi-arrow-right::before {
+  content: "\f138";
+}
+.bi-envelope-open::before {
+  content: "\f32e";
+}
+.bi-geo-alt::before {
+  content: "\f3e8";
+}
+.bi-search::before {
+  content: "\f52a";
+}
+.bi-telephone::before {
+  content: "\f5c1";
+}
